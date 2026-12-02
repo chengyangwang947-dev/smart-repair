@@ -89,9 +89,17 @@
       renderLayout();
     }
 
+    let loadError = null;
+
     async function loadRepairs() {
-      const body = await api(`/api/repairs?status=${activeFilter}`);
-      repairs = body.repairs || [];
+      try {
+        const body = await api(`/api/repairs?status=${activeFilter}`);
+        repairs = body.repairs || [];
+        loadError = null;
+      } catch (err) {
+        repairs = [];
+        loadError = err.message;
+      }
     }
 
     function renderLayout() {
@@ -153,6 +161,10 @@
 
     function renderList() {
       const box = document.getElementById('repair-list');
+      if (loadError) {
+        box.innerHTML = `<div class="bg-white rounded-2xl shadow p-6 text-red-600 text-sm">${escapeHtml(loadError)}</div>`;
+        return;
+      }
       if (!repairs.length) {
         box.innerHTML = `<div class="bg-white rounded-2xl shadow p-6 text-slate-400 text-sm">暂无报修单</div>`;
         return;

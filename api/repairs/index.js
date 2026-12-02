@@ -10,9 +10,9 @@ export default async function handler(req, res) {
   try {
     const user = getUser(req);
     if (!user) throw unauthorized();
-    const supabase = requireSupabase();
 
     if (req.method === 'GET') {
+      const supabase = requireSupabase();
       const url = new URL(req.url, 'http://localhost');
       const status = url.searchParams.get('status') || 'all';
       let query = supabase
