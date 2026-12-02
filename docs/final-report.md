@@ -34,9 +34,9 @@
 - 排错记录：合并冲突 / AI 调用失败等实际记录待补充
 
 ## 未完成 / 未验证事项（如实标注）
-- Supabase：旧项目接口不可达（疑似免费项目暂停或删除），尚未新建可用数据库；repairs / repair_suggestions 两张表未在真实库创建。
-- 生产环境变量：DOUBAO_*、SESSION_SECRET、TEST_USERS、SUPABASE_URL、SUPABASE_ANON_KEY 尚未在 Vercel 生产环境配置；接入数据库后需重新部署使配置生效。
-- 端到端联调：双账号共享、状态同步、建议持久保存、跨账号可见、受控失败处理均未在真实数据库 / 生产环境实测（详见 test-record.md 待联调清单）。
+- 数据库：已复用恢复后的 Supabase 项目 `soabhtokvzuendcezubk`，`repairs`、`repair_suggestions` 两张表已在 SQL 编辑器创建并经 `information_schema` 核实存在，RLS 与 anon 策略已配置。
+- 生产环境变量：7 项已在 Vercel 保存（SESSION_SECRET、TEST_USERS、DOUBAO_BASE_URL、DOUBAO_API_KEY、DOUBAO_MODEL、SUPABASE_URL、SUPABASE_ANON_KEY）；现有部署需重新发布后函数才会读取到新变量。
+- 端到端联调：双账号共享、状态同步、建议持久保存、跨账号可见、受控失败处理尚未在生产环境实测（详见 test-record.md 待联调清单）。
 - 生产网址在本人网络的可访问性待复测；当前开发环境对 *.vercel.app 存在网络分流，无法在此环境验证线上页面。
 
 ## 安全说明
