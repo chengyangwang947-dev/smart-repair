@@ -6,7 +6,7 @@
 ## 交付链接
 - 正式网站：https://smart-repair-nine.vercel.app （Vercel 生产部署，状态 Ready；当前开发环境网络无法访问 *.vercel.app，需在本人网络打开复测）
 - 共同仓库：https://github.com/chengyangwang947-dev/smart-repair
-- 部署标识：BG7bVdNKbZWz4KTL5BHamE7dQGFf（Vercel Drop，Production）
+- 部署标识：9N9gFCf4Zk9CDqRKpd3zSTo1YZ7f（Production，Redeploy of BG7bVdNKb，已读取最新项目环境变量）；上一版 BG7bVdNKbZWz4KTL5BHamE7dQGFf
 - 最终发布 PR：（work → main，待双人协作流程补充）
 
 ## 功能概览
@@ -35,7 +35,7 @@
 
 ## 未完成 / 未验证事项（如实标注）
 - 数据库：已复用恢复后的 Supabase 项目 `soabhtokvzuendcezubk`，`repairs`、`repair_suggestions` 两张表已在 SQL 编辑器创建并经 `information_schema` 核实存在，RLS 与 anon 策略已配置。
-- 生产环境变量：7 项已在 Vercel 保存（SESSION_SECRET、TEST_USERS、DOUBAO_BASE_URL、DOUBAO_API_KEY、DOUBAO_MODEL、SUPABASE_URL、SUPABASE_ANON_KEY）；现有部署需重新发布后函数才会读取到新变量。
+- 生产环境变量：7 项已在 Vercel 保存（SESSION_SECRET、TEST_USERS、DOUBAO_BASE_URL、DOUBAO_API_KEY、DOUBAO_MODEL、SUPABASE_URL、SUPABASE_ANON_KEY）；重新部署 9N9gFCf4Z 已按最新项目设置发布，函数可读取到这些变量。
 - 端到端联调：双账号共享、状态同步、建议持久保存、跨账号可见、受控失败处理尚未在生产环境实测（详见 test-record.md 待联调清单）。
 - 生产网址在本人网络的可访问性待复测；当前开发环境对 *.vercel.app 存在网络分流，无法在此环境验证线上页面。
 
