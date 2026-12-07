@@ -4,7 +4,8 @@
 > 本报告只记录真实已发生的内容；未实测项如实标注“未测”，不冒充通过。
 
 ## 交付链接
-- 正式网站：https://smart-repair-nine.vercel.app （Vercel 生产部署，状态 Ready；当前开发环境网络无法访问 *.vercel.app，需在本人网络打开复测）
+- 正式网站（自定义域名）：https://wangchengyang08.rangzijigenghao.online （Production，HTTP 200，已实测接口链路）
+- 备用默认域名：https://smart-repair-nine.vercel.app
 - 共同仓库：https://github.com/chengyangwang947-dev/smart-repair
 - 部署标识：9N9gFCf4Zk9CDqRKpd3zSTo1YZ7f（Production，Redeploy of BG7bVdNKb，已读取最新项目环境变量）；上一版 BG7bVdNKbZWz4KTL5BHamE7dQGFf
 - 最终发布 PR：（work → main，待双人协作流程补充）
@@ -34,10 +35,10 @@
 - 排错记录：合并冲突 / AI 调用失败等实际记录待补充
 
 ## 未完成 / 未验证事项（如实标注）
-- 数据库：已复用恢复后的 Supabase 项目 `soabhtokvzuendcezubk`，`repairs`、`repair_suggestions` 两张表已在 SQL 编辑器创建并经 `information_schema` 核实存在，RLS 与 anon 策略已配置。
-- 生产环境变量：7 项已在 Vercel 保存（SESSION_SECRET、TEST_USERS、DOUBAO_BASE_URL、DOUBAO_API_KEY、DOUBAO_MODEL、SUPABASE_URL、SUPABASE_ANON_KEY）；重新部署 9N9gFCf4Z 已按最新项目设置发布，函数可读取到这些变量。
-- 端到端联调：双账号共享、状态同步、建议持久保存、跨账号可见、受控失败处理尚未在生产环境实测（详见 test-record.md 待联调清单）。
-- 生产网址在本人网络的可访问性待复测；当前开发环境对 *.vercel.app 存在网络分流，无法在此环境验证线上页面。
+- 数据库：复用 Supabase 项目 `soabhtokvzuendcezubk`，`repairs`、`repair_suggestions` 两表已创建；生产实测登录、报修入库、建议保存、状态持久化均走通 Supabase。
+- 生产环境变量：7 项已在 Vercel 保存并由生产部署读取（SESSION_SECRET、TEST_USERS、DOUBAO_BASE_URL、DOUBAO_API_KEY、DOUBAO_MODEL、SUPABASE_URL、SUPABASE_ANON_KEY）。
+- 已在生产环境实测通过：未登录 401、双账号登录、同组共享、状态流转与同步、状态筛选、AI 建议生成/保存/复用、跨账号可读、非法状态 400、不存在单据 404（详见 test-record.md 生产留痕）。
+- 剩余未测：受控模拟 AI / 数据库故障时的容错保留（代码已做分支，未人为注入故障）；前端页面在浏览器中的目视渲染与交互观感。
 
 ## 安全说明
 - AI 密钥、数据库密钥仅应放在 Vercel 环境变量（服务端），未写入前端代码、仓库或本报告。
