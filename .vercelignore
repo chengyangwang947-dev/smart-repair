@@ -1,0 +1,10 @@
+node_modules
+.git
+.vercel
+.env
+.env.local
+.env.production
+*.log
+docs
+scripts
+supabase
